@@ -1,0 +1,4 @@
+Scene 01: Clear Highway Cruise
+
+The vehicle is driving on a clear, dry highway with no obstacles, no leading traffic, and no speed restrictions.
+Cruise control maintains the target cruise speed (maintain-cruise-speed = true) across all 20 frames.
