@@ -1,0 +1,34 @@
+Scene 02: Approaching, Entering, and Exiting a Roundabout
+
+frame 01: true
+    ego cruises at 70 km/h on national road; clear ahead
+frame 02-03: true (same state for multiple frames)
+    ego continues at 70 km/h on national road
+frame 04: true
+    roundabout_ahead sign detected 150 m ahead (still far, speed maintained)
+frame 05: false
+    roundabout detected 90 m ahead; ego at 70 km/h -> begins slowing down
+frame 06: false
+    roundabout detected 65 m ahead; ego at 60 km/h -> slowing down
+frame 07: false
+    roundabout detected 45 m ahead; ego at 50 km/h -> slowing down
+frame 08: false
+    roundabout detected 25 m ahead; ego at 40 km/h -> slowing down
+frame 09: false
+    roundabout 10 m ahead; car detected inside roundabout at 25 m (roundabout_left) -> yielding
+frame 10: false
+    roundabout 5 m ahead; car detected inside roundabout at 15 m (roundabout_left) -> yielding
+frame 11: false
+    roundabout 5 m ahead; car detected inside roundabout at 8 m (roundabout_left) -> yielding
+frame 12: false
+    ego enters roundabout (rel_pos current, 0 m) at 25 km/h
+frame 13-14: false (same state for multiple frames)
+    ego navigates inside roundabout at 30 km/h
+frame 15: false
+    ego exiting roundabout (rel_pos current) at 35 km/h
+frame 16: true
+    roundabout now 20 m behind; ego back on national road at 60 km/h
+frame 17: true
+    roundabout now 45 m behind; ego cruising at 70 km/h
+frame 18-20: true (same state for multiple frames)
+    clear national road; ego cruising steadily at 70 km/h

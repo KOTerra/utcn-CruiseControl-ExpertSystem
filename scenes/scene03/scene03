@@ -1,0 +1,32 @@
+Scene 03: Rain, Slippery Roads, and Inclined Roads
+
+frame 01: true
+    clear weather, dry flat road; ego cruises at 90 km/h
+frame 02-03: true (same state for multiple frames)
+    clear weather, dry flat road; ego at 90 km/h
+frame 04: true
+    light rain starts (visibility 250 m), road becomes wet, flat; ego maintains 90 km/h
+frame 05: true
+    light rain continues, wet flat road; ego maintains 90 km/h
+frame 06: false
+    heavy rain (visibility 60 m) and slippery road surface detected -> constant cruise disabled
+frame 07-08: false (same state for multiple frames)
+    heavy rain (visibility 45 m) and slippery road surface -> constant cruise disabled
+frame 09: false
+    rain eases to light, but road surface remains slippery -> constant cruise disabled
+frame 10: false
+    light rain, wet road, downhill 5% incline detected -> wet inclined road disables cruise
+frame 11-12: false (same state for multiple frames)
+    light rain, wet road, steep downhill 8% incline -> constant cruise disabled
+frame 13: false
+    weather clears, dry road, steep uphill 9% incline -> steep inclined road disables cruise
+frame 14: false
+    clear weather, dry road, steep uphill 7% incline -> constant cruise disabled
+frame 15: true
+    clear weather, dry road, gentle uphill 3% incline -> within safe threshold, cruise maintained
+frame 16: true
+    clear weather, dry road, gentle uphill 2% incline -> cruise maintained
+frame 17: true
+    clear weather, dry flat road; ego cruises at 90 km/h
+frame 18-20: true (same state for multiple frames)
+    clear weather, dry flat road; ego cruises steadily at 90 km/h

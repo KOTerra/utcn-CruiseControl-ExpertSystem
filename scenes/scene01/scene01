@@ -1,0 +1,32 @@
+Scene 01: Entering a Highway from a National Road
+
+frame 01: true
+    ego cruises at 90 km/h on a national road (GPS limit 90 km/h)
+frame 02-03: true (same state for multiple frames)
+    ego continues cruising at 90 km/h on national road
+frame 04: true
+    driver requests 110 km/h on national road; blocked by 90 km/h limit (prints notice, keeps speed)
+frame 05-06: true (same state for multiple frames)
+    driver still requests 110 km/h on national road; blocked by 90 km/h limit
+frame 07: true
+    highway entry detected 100 m ahead; ego cruises at 90 km/h
+frame 08: true
+    highway entry detected 70 m ahead; ego cruises at 90 km/h
+frame 09: true
+    highway entry detected 40 m ahead; ego cruises at 90 km/h
+frame 10: true
+    GPS switches to highway (130 km/h limit); 130 km/h speed limit sign detected 80 m ahead; ego at 90 km/h
+frame 11: true
+    GPS on highway; 130 km/h speed limit sign detected 55 m ahead; ego at 90 km/h
+frame 12: false
+    GPS on highway; 130 km/h sign 35 m ahead; driver requests 130 km/h -> allowed, speed changes
+frame 13: false
+    GPS on highway; 130 km/h sign 20 m ahead; ego accelerating (100 -> 130 km/h)
+frame 14: false
+    GPS on highway; 130 km/h sign 10 m ahead; ego accelerating (110 -> 130 km/h)
+frame 15: false
+    GPS on highway; 130 km/h sign 5 m ahead; ego accelerating (120 -> 130 km/h)
+frame 16: true
+    ego reaches 130 km/h on highway; constant cruise speed maintained
+frame 17-20: true (same state for multiple frames)
+    ego cruises steadily at 130 km/h on highway
