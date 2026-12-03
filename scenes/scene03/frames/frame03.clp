@@ -1,5 +1,3 @@
-; same state for multiple frames (02-03)
-
 (ag_percept
     (percept_pobj ev)
     (percept_pname isa)
@@ -39,19 +37,19 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname has_type)
-    (percept_pval clear)
+    (percept_pval rain)
 )
 
 (ag_percept
     (percept_pobj weather1)
     (percept_pname intensity)
-    (percept_pval none)
+    (percept_pval light)
 )
 
 (ag_percept
     (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 500)
+    (percept_pval 250)
 )
 
 (ag_percept
@@ -69,7 +67,7 @@
 (ag_percept
     (percept_pobj road1)
     (percept_pname surface)
-    (percept_pval dry)
+    (percept_pval wet)
 )
 
 (ag_percept
@@ -83,3 +81,5 @@
     (percept_pname slope_percent)
     (percept_pval 0)
 )
+
+; this state repeats for 2 frames.

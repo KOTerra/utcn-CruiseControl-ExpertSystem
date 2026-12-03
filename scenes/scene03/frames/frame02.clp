@@ -1,5 +1,3 @@
-; same state for multiple frames (02-03)
-
 (ag_percept
     (percept_pobj ev)
     (percept_pname isa)
@@ -39,19 +37,19 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname has_type)
-    (percept_pval clear)
+    (percept_pval cloudy)
 )
 
 (ag_percept
     (percept_pobj weather1)
     (percept_pname intensity)
-    (percept_pval none)
+    (percept_pval light)
 )
 
 (ag_percept
     (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 500)
+    (percept_pval 350)
 )
 
 (ag_percept

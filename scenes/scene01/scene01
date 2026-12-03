@@ -1,32 +1,46 @@
 Scene 01: Entering a Highway from a National Road
 
 frame 01: true
-    ego cruises at 90 km/h on a national road (GPS limit 90 km/h)
-frame 02-03: true (same state for multiple frames)
-    ego continues cruising at 90 km/h on national road
+    ego cruises at 90 km/h on a national road (GPS limit 90 km/h) [repeats for 3 frames]
+frame 02: true
+    driver requests 110 km/h on national road; blocked by 90 km/h limit (prints notice, keeps speed) [repeats for 3 frames]
+frame 03: true
+    driver cancels request; oncoming truck in opposite lane and highway_ahead sign 300 m ahead; ego cruises at 90 km/h
 frame 04: true
-    driver requests 110 km/h on national road; blocked by 90 km/h limit (prints notice, keeps speed)
-frame 05-06: true (same state for multiple frames)
-    driver still requests 110 km/h on national road; blocked by 90 km/h limit
+    reduced-limit national road zone (70 km/h); driver requests 90 km/h -> blocked by 70 km/h limit
+frame 05: true
+    back on 90 km/h national road; highway entry detected 100 m ahead [distance decreases for 2 frames]
+frame 06: true
+    highway entry 40 m ahead; merging car detected near ramp (35 m front_right); ego cruises at 90 km/h
 frame 07: true
-    highway entry detected 100 m ahead; ego cruises at 90 km/h
-frame 08: true
-    highway entry detected 70 m ahead; ego cruises at 90 km/h
-frame 09: true
-    highway entry detected 40 m ahead; ego cruises at 90 km/h
-frame 10: true
-    GPS switches to highway (130 km/h limit); 130 km/h speed limit sign detected 80 m ahead; ego at 90 km/h
-frame 11: true
-    GPS on highway; 130 km/h speed limit sign detected 55 m ahead; ego at 90 km/h
-frame 12: false
-    GPS on highway; 130 km/h sign 35 m ahead; driver requests 130 km/h -> allowed, speed changes
-frame 13: false
-    GPS on highway; 130 km/h sign 20 m ahead; ego accelerating (100 -> 130 km/h)
-frame 14: false
-    GPS on highway; 130 km/h sign 10 m ahead; ego accelerating (110 -> 130 km/h)
-frame 15: false
-    GPS on highway; 130 km/h sign 5 m ahead; ego accelerating (120 -> 130 km/h)
+    ego enters acceleration lane; GPS switches to highway (130 km/h); 130 km/h sign 80 m ahead [distance decreases for 1 frame]
+frame 08: false
+    GPS on highway; 130 km/h sign 35 m ahead; driver requests 130 km/h -> allowed, changing speed 90 -> 130 km/h
+frame 09: false
+    ego accelerating (100 -> 130 km/h); 130 km/h sign 20 m ahead; slower truck detected in right lane (90 m)
+frame 10: false
+    ego accelerating (115 -> 130 km/h); 130 km/h sign 10 m ahead; truck now 60 m ahead in right lane
+frame 11: false
+    ego accelerating (125 -> 130 km/h); 130 km/h sign 5 m ahead; fast car approaching in left lane (50 m rear_left)
+frame 12: true
+    ego reaches 130 km/h on highway; sign passed; constant cruise speed maintained [repeats for 4 frames]
+frame 13: true
+    driver requests 140 km/h on highway with 130 km/h sign ahead; exceeds limit so speed increase is not allowed (keeps 130 km/h)
+frame 14: true
+    roadworks_ahead (200 m) and 100 km/h sign (120 m) detected on highway; ego at 130 km/h [distance decreases for 2 frames]
+frame 15: true
+    ego enters highway roadworks zone at 100 km/h (GPS limit 100 km/h); constant cruise maintained [repeats for 3 frames]
 frame 16: true
-    ego reaches 130 km/h on highway; constant cruise speed maintained
-frame 17-20: true (same state for multiple frames)
-    ego cruises steadily at 130 km/h on highway
+    roadworks zone passed; GPS restores 130 km/h limit; 130 km/h sign 70 m ahead; ego still at 100 km/h
+frame 17: false
+    GPS on highway; 130 km/h sign 40 m ahead; driver requests 120 km/h -> allowed, changing speed 100 -> 120 km/h
+frame 18: false
+    ego accelerating (110 -> 120 km/h); 130 km/h sign 15 m ahead; car overtaking on the left (25 m)
+frame 19: true
+    ego reaches 120 km/h on highway; clear lanes; constant cruise speed maintained [repeats for 3 frames]
+frame 20: true
+    highway exit detected 150 m ahead; ego cruising at 120 km/h [distance decreases for 2 frames]
+frame 21: true
+    ego exits back onto national road (90 km/h limit) at 90 km/h; driver requests 110 km/h -> blocked by 90 km/h limit
+frame 22: true
+    ego cruises steadily at 90 km/h on national road [repeats for 3 frames]

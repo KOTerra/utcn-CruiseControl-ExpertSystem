@@ -19,7 +19,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 90)
+    (percept_pval 80)
 )
 
 (ag_percept
@@ -67,7 +67,7 @@
 (ag_percept
     (percept_pobj road1)
     (percept_pname surface)
-    (percept_pval slippery)
+    (percept_pval wet)
 )
 
 (ag_percept
@@ -81,3 +81,5 @@
     (percept_pname slope_percent)
     (percept_pval 0)
 )
+
+; this state repeats for 2 frames.

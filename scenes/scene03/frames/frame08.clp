@@ -1,5 +1,3 @@
-; same state for multiple frames (07-08)
-
 (ag_percept
     (percept_pobj ev)
     (percept_pname isa)
@@ -21,7 +19,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 75)
+    (percept_pval 65)
 )
 
 (ag_percept
@@ -45,13 +43,13 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname intensity)
-    (percept_pval heavy)
+    (percept_pval moderate)
 )
 
 (ag_percept
     (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 45)
+    (percept_pval 110)
 )
 
 (ag_percept
@@ -82,4 +80,34 @@
     (percept_pobj road1)
     (percept_pname slope_percent)
     (percept_pval 0)
+)
+
+(ag_percept
+    (percept_pobj sign1)
+    (percept_pname partof)
+    (percept_pval ev)
+)
+
+(ag_percept
+    (percept_pobj sign1)
+    (percept_pname isa)
+    (percept_pval traffic_sign)
+)
+
+(ag_percept
+    (percept_pobj sign1)
+    (percept_pname has_type)
+    (percept_pval slippery_road)
+)
+
+(ag_percept
+    (percept_pobj sign1)
+    (percept_pname rel_pos)
+    (percept_pval back)
+)
+
+(ag_percept
+    (percept_pobj sign1)
+    (percept_pname rel_dist)
+    (percept_pval 10)
 )

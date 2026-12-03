@@ -1,5 +1,3 @@
-; same state for multiple frames (02-03)
-
 (ag_percept
     (percept_pobj ev)
     (percept_pname isa)
@@ -47,3 +45,11 @@
     (percept_pname speed)
     (percept_pval 90)
 )
+
+(ag_percept
+    (percept_pobj ego)
+    (percept_pname requested_speed)
+    (percept_pval 110)
+)
+
+; this state repeats for 3 frames.

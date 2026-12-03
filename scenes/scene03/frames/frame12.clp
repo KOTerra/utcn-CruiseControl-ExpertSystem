@@ -1,5 +1,3 @@
-; same state for multiple frames (11-12)
-
 (ag_percept
     (percept_pobj ev)
     (percept_pname isa)
@@ -81,5 +79,37 @@
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_percent)
-    (percept_pval 8)
+    (percept_pval 6)
 )
+
+(ag_percept
+    (percept_pobj sign2)
+    (percept_pname partof)
+    (percept_pval ev)
+)
+
+(ag_percept
+    (percept_pobj sign2)
+    (percept_pname isa)
+    (percept_pval traffic_sign)
+)
+
+(ag_percept
+    (percept_pobj sign2)
+    (percept_pname has_type)
+    (percept_pval steep_descent)
+)
+
+(ag_percept
+    (percept_pobj sign2)
+    (percept_pname rel_pos)
+    (percept_pval front)
+)
+
+(ag_percept
+    (percept_pobj sign2)
+    (percept_pname rel_dist)
+    (percept_pval 50)
+)
+
+; between this frame and the next, only the distance to the steep descent sign decreases for 1 frame.

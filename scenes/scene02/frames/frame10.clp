@@ -77,31 +77,31 @@
 )
 
 (ag_percept
-    (percept_pobj veh1)
+    (percept_pobj veh3)
     (percept_pname partof)
     (percept_pval ev)
 )
 
 (ag_percept
-    (percept_pobj veh1)
+    (percept_pobj veh3)
     (percept_pname isa)
     (percept_pval vehicle)
 )
 
 (ag_percept
-    (percept_pobj veh1)
+    (percept_pobj veh3)
     (percept_pname has_type)
-    (percept_pval car)
+    (percept_pval van)
 )
 
 (ag_percept
-    (percept_pobj veh1)
+    (percept_pobj veh3)
     (percept_pname rel_pos)
-    (percept_pval roundabout_left)
+    (percept_pval front_right)
 )
 
 (ag_percept
-    (percept_pobj veh1)
+    (percept_pobj veh3)
     (percept_pname rel_dist)
-    (percept_pval 15)
+    (percept_pval 25)
 )

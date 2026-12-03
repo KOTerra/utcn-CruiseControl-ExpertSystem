@@ -1,32 +1,48 @@
 Scene 03: Rain, Slippery Roads, and Inclined Roads
 
 frame 01: true
-    clear weather, dry flat road; ego cruises at 90 km/h
-frame 02-03: true (same state for multiple frames)
-    clear weather, dry flat road; ego at 90 km/h
+    clear weather, dry flat road; ego cruises at 90 km/h [repeats for 3 frames]
+frame 02: true
+    sky turns overcast (visibility 350 m), dry flat road; ego cruises at 90 km/h
+frame 03: true
+    light rain starts (visibility 250 m), road becomes wet, flat; ego maintains 90 km/h [repeats for 2 frames]
 frame 04: true
-    light rain starts (visibility 250 m), road becomes wet, flat; ego maintains 90 km/h
+    light rain, wet road with gentle uphill 2% grade (below 4% threshold); ego maintains 90 km/h
 frame 05: true
-    light rain continues, wet flat road; ego maintains 90 km/h
+    moderate rain (visibility 140 m), wet flat road; ego maintains 80 km/h
 frame 06: false
-    heavy rain (visibility 60 m) and slippery road surface detected -> constant cruise disabled
-frame 07-08: false (same state for multiple frames)
-    heavy rain (visibility 45 m) and slippery road surface -> constant cruise disabled
+    heavy rain starts (visibility 60 m), wet flat road -> heavy_rain disables constant cruise [repeats for 2 frames]
+frame 07: false
+    heavy rain worsens (visibility 40 m) and road surface becomes slippery -> constant cruise disabled [repeats for 2 frames]
+frame 08: false
+    rain eases to moderate (visibility 110 m), but road surface remains slippery -> constant cruise disabled
 frame 09: false
-    rain eases to light, but road surface remains slippery -> constant cruise disabled
-frame 10: false
-    light rain, wet road, downhill 5% incline detected -> wet inclined road disables cruise
-frame 11-12: false (same state for multiple frames)
-    light rain, wet road, steep downhill 8% incline -> constant cruise disabled
+    rain eases to light (visibility 180 m), road still slippery in shaded section -> constant cruise disabled
+frame 10: true
+    road drains to wet (no longer slippery), flat, light rain; ego resumes 80 km/h cruise
+frame 11: false
+    light rain, wet road enters downhill 4% grade -> wet_inclined_road disables cruise
+frame 12: false
+    light rain, wet road steepens to downhill 6% grade; steep_descent sign 50 m ahead -> cruise disabled [distance decreases for 1 frame]
 frame 13: false
-    weather clears, dry road, steep uphill 9% incline -> steep inclined road disables cruise
+    light rain, wet road reaches steep downhill 8% grade; ego at 60 km/h -> cruise disabled [repeats for 2 frames]
 frame 14: false
-    clear weather, dry road, steep uphill 7% incline -> constant cruise disabled
+    rain stops (cloudy, visibility 300 m), road still wet on uphill 5% grade -> wet_inclined_road disables cruise
 frame 15: true
-    clear weather, dry road, gentle uphill 3% incline -> within safe threshold, cruise maintained
-frame 16: true
-    clear weather, dry road, gentle uphill 2% incline -> cruise maintained
-frame 17: true
-    clear weather, dry flat road; ego cruises at 90 km/h
-frame 18-20: true (same state for multiple frames)
-    clear weather, dry flat road; ego cruises steadily at 90 km/h
+    weather clears, road dries on uphill 4% grade (safe on dry road < 6%) -> cruise maintained at 80 km/h
+frame 16: false
+    clear weather, dry road enters steep uphill 6% grade -> steep_inclined_road disables cruise
+frame 17: false
+    clear weather, dry road steepens to uphill 9% grade; slow truck 70 m ahead -> cruise disabled [distance decreases for 1 frame]
+frame 18: false
+    clear weather, dry road eases to uphill 7% grade; truck moves to climbing lane (35 m front_right) -> cruise disabled
+frame 19: true
+    cresting hill: clear weather, dry gentle uphill 3% grade -> within safe threshold, cruise maintained at 85 km/h
+frame 20: false
+    far side of hill: clear weather, dry steep downhill 7% grade -> steep_inclined_road disables cruise [repeats for 2 frames]
+frame 21: true
+    descent flattens to dry downhill 3% grade -> cruise maintained at 90 km/h
+frame 22: true
+    valley floor: clear weather, dry flat road; oncoming car passes (90 m front_left); ego cruises at 90 km/h
+frame 23: true
+    clear weather, dry flat road, open road; ego cruises steadily at 90 km/h [repeats for 4 frames]

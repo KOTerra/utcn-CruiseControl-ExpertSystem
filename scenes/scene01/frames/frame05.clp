@@ -1,5 +1,3 @@
-; same state for multiple frames (05-06)
-
 (ag_percept
     (percept_pobj ev)
     (percept_pname isa)
@@ -49,7 +47,33 @@
 )
 
 (ag_percept
-    (percept_pobj ego)
-    (percept_pname requested_speed)
-    (percept_pval 110)
+    (percept_pobj elem1)
+    (percept_pname partof)
+    (percept_pval ev)
 )
+
+(ag_percept
+    (percept_pobj elem1)
+    (percept_pname isa)
+    (percept_pval road_elem)
+)
+
+(ag_percept
+    (percept_pobj elem1)
+    (percept_pname has_type)
+    (percept_pval highway_entry)
+)
+
+(ag_percept
+    (percept_pobj elem1)
+    (percept_pname rel_pos)
+    (percept_pval front)
+)
+
+(ag_percept
+    (percept_pobj elem1)
+    (percept_pname rel_dist)
+    (percept_pval 100)
+)
+
+; between this frame and the next, only the distance to the highway entry decreases for 2 frames.

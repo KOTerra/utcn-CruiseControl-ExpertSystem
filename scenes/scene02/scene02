@@ -1,34 +1,48 @@
-Scene 02: Approaching, Entering, and Exiting a Roundabout
+Scene 02: Approaching, Entering, and Exiting Roundabouts
 
 frame 01: true
-    ego cruises at 70 km/h on national road; clear ahead
-frame 02-03: true (same state for multiple frames)
-    ego continues at 70 km/h on national road
-frame 04: true
-    roundabout_ahead sign detected 150 m ahead (still far, speed maintained)
+    ego cruises at 70 km/h on national road; clear ahead [repeats for 3 frames]
+frame 02: true
+    roundabout_ahead sign detected 150 m ahead (still far, speed maintained) [distance decreases for 1 frame]
+frame 03: false
+    first roundabout detected 95 m ahead; ego at 70 km/h -> begins slowing down
+frame 04: false
+    roundabout 65 m ahead, yield sign 60 m ahead; ego slows to 55 km/h -> reducing speed
 frame 05: false
-    roundabout detected 90 m ahead; ego at 70 km/h -> begins slowing down
+    roundabout 40 m ahead; lead car braking 20 m ahead; ego slows to 40 km/h -> reducing speed
 frame 06: false
-    roundabout detected 65 m ahead; ego at 60 km/h -> slowing down
+    roundabout 25 m ahead; lead car entering roundabout; ego at 35 km/h -> reducing speed
 frame 07: false
-    roundabout detected 45 m ahead; ego at 50 km/h -> slowing down
+    roundabout 10 m ahead; car detected inside roundabout at 30 m (roundabout_left) -> yielding [distance decreases for 2 frames]
 frame 08: false
-    roundabout detected 25 m ahead; ego at 40 km/h -> slowing down
+    roundabout 5 m ahead; car passes at 8 m while a van follows at 35 m (roundabout_left) -> yielding
 frame 09: false
-    roundabout 10 m ahead; car detected inside roundabout at 25 m (roundabout_left) -> yielding
-frame 10: false
-    roundabout 5 m ahead; car detected inside roundabout at 15 m (roundabout_left) -> yielding
+    roundabout 5 m ahead; first car cleared, van now at 15 m (roundabout_left) -> yielding
+frame 10: true
+    roundabout 5 m ahead; van exited to front_right; roundabout left clear and ego at 15 km/h -> clear to enter
 frame 11: false
-    roundabout 5 m ahead; car detected inside roundabout at 8 m (roundabout_left) -> yielding
+    ego enters first roundabout (rel_pos current, 0 m) at 25 km/h -> constant cruise disabled [repeats for 2 frames]
 frame 12: false
-    ego enters roundabout (rel_pos current, 0 m) at 25 km/h
-frame 13-14: false (same state for multiple frames)
-    ego navigates inside roundabout at 30 km/h
-frame 15: false
-    ego exiting roundabout (rel_pos current) at 35 km/h
+    ego navigating mid-roundabout at 30 km/h; waiting car detected at next entry arm (right, 12 m)
+frame 13: false
+    ego exiting roundabout (rel_pos current) at 30 km/h; crosswalk detected 25 m ahead past exit
+frame 14: true
+    roundabout 20 m behind; clear crosswalk 5 m ahead; ego back on national road at 55 km/h [distance increases for 1 frame]
+frame 15: true
+    roundabout 50 m behind; ego cruising steadily at 70 km/h on national road [repeats for 3 frames]
 frame 16: true
-    roundabout now 20 m behind; ego back on national road at 60 km/h
-frame 17: true
-    roundabout now 45 m behind; ego cruising at 70 km/h
-frame 18-20: true (same state for multiple frames)
-    clear national road; ego cruising steadily at 70 km/h
+    approaching second roundabout: roundabout_ahead sign detected 140 m ahead; ego at 70 km/h
+frame 17: false
+    second roundabout detected 85 m ahead; ego at 70 km/h -> reducing speed [distance decreases for 2 frames]
+frame 18: false
+    second roundabout 18 m ahead; cyclist inside roundabout at 25 m (roundabout_left) -> yielding
+frame 19: true
+    second roundabout 8 m ahead; cyclist cleared to front_right; ego at 20 km/h -> clear to enter
+frame 20: false
+    ego enters second roundabout (rel_pos current, 0 m) at 25 km/h -> constant cruise disabled
+frame 21: false
+    ego taking exit of second roundabout at 30 km/h; oncoming truck approaches opposite arm (30 m front_left)
+frame 22: true
+    second roundabout 25 m behind; ego accelerating back on national road at 60 km/h
+frame 23: true
+    clear national road; ego cruising steadily at 70 km/h [repeats for 4 frames]

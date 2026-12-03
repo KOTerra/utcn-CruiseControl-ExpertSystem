@@ -1,5 +1,3 @@
-; same state for multiple frames (13-14)
-
 (ag_percept
     (percept_pobj ev)
     (percept_pname isa)
@@ -76,4 +74,34 @@
     (percept_pobj elem1)
     (percept_pname rel_dist)
     (percept_pval 0)
+)
+
+(ag_percept
+    (percept_pobj elem_cw)
+    (percept_pname partof)
+    (percept_pval ev)
+)
+
+(ag_percept
+    (percept_pobj elem_cw)
+    (percept_pname isa)
+    (percept_pval road_elem)
+)
+
+(ag_percept
+    (percept_pobj elem_cw)
+    (percept_pname has_type)
+    (percept_pval crosswalk)
+)
+
+(ag_percept
+    (percept_pobj elem_cw)
+    (percept_pname rel_pos)
+    (percept_pval front)
+)
+
+(ag_percept
+    (percept_pobj elem_cw)
+    (percept_pname rel_dist)
+    (percept_pval 25)
 )

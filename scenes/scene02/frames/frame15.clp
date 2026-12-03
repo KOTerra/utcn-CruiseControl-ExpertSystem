@@ -43,7 +43,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 35)
+    (percept_pval 70)
 )
 
 (ag_percept
@@ -67,11 +67,13 @@
 (ag_percept
     (percept_pobj elem1)
     (percept_pname rel_pos)
-    (percept_pval current)
+    (percept_pval back)
 )
 
 (ag_percept
     (percept_pobj elem1)
     (percept_pname rel_dist)
-    (percept_pval 0)
+    (percept_pval 50)
 )
+
+; this state repeats for 3 frames.

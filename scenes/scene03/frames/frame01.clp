@@ -81,3 +81,5 @@
     (percept_pname slope_percent)
     (percept_pval 0)
 )
+
+; this state repeats for 3 frames.

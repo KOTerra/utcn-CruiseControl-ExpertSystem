@@ -1,5 +1,3 @@
-; same state for multiple frames (18-20)
-
 (ag_percept
     (percept_pobj ev)
     (percept_pname isa)
@@ -21,7 +19,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 90)
+    (percept_pval 80)
 )
 
 (ag_percept
@@ -51,7 +49,7 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 500)
+    (percept_pval 480)
 )
 
 (ag_percept
@@ -75,11 +73,13 @@
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_type)
-    (percept_pval flat)
+    (percept_pval downhill)
 )
 
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_percent)
-    (percept_pval 0)
+    (percept_pval 7)
 )
+
+; this state repeats for 2 frames.

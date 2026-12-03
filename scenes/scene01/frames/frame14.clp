@@ -43,47 +43,73 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 110)
-)
-
-(ag_percept
-    (percept_pobj ego)
-    (percept_pname requested_speed)
     (percept_pval 130)
 )
 
 (ag_percept
-    (percept_pobj sign1)
+    (percept_pobj sign4)
     (percept_pname partof)
     (percept_pval ev)
 )
 
 (ag_percept
-    (percept_pobj sign1)
+    (percept_pobj sign4)
     (percept_pname isa)
     (percept_pval traffic_sign)
 )
 
 (ag_percept
-    (percept_pobj sign1)
+    (percept_pobj sign4)
     (percept_pname has_type)
-    (percept_pval speed_limit)
+    (percept_pval roadworks_ahead)
 )
 
 (ag_percept
-    (percept_pobj sign1)
-    (percept_pname value)
-    (percept_pval 130)
-)
-
-(ag_percept
-    (percept_pobj sign1)
+    (percept_pobj sign4)
     (percept_pname rel_pos)
     (percept_pval front)
 )
 
 (ag_percept
-    (percept_pobj sign1)
+    (percept_pobj sign4)
     (percept_pname rel_dist)
-    (percept_pval 10)
+    (percept_pval 200)
 )
+
+(ag_percept
+    (percept_pobj sign5)
+    (percept_pname partof)
+    (percept_pval ev)
+)
+
+(ag_percept
+    (percept_pobj sign5)
+    (percept_pname isa)
+    (percept_pval traffic_sign)
+)
+
+(ag_percept
+    (percept_pobj sign5)
+    (percept_pname has_type)
+    (percept_pval speed_limit)
+)
+
+(ag_percept
+    (percept_pobj sign5)
+    (percept_pname value)
+    (percept_pval 100)
+)
+
+(ag_percept
+    (percept_pobj sign5)
+    (percept_pname rel_pos)
+    (percept_pval front)
+)
+
+(ag_percept
+    (percept_pobj sign5)
+    (percept_pname rel_dist)
+    (percept_pval 120)
+)
+
+; between this frame and the next, only the distance to the roadworks and 100 km/h signs decreases for 2 frames.

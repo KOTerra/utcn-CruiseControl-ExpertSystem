@@ -49,7 +49,7 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 250)
+    (percept_pval 220)
 )
 
 (ag_percept
@@ -73,11 +73,11 @@
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_type)
-    (percept_pval flat)
+    (percept_pval uphill)
 )
 
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_percent)
-    (percept_pval 0)
+    (percept_pval 2)
 )

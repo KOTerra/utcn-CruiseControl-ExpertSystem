@@ -45,3 +45,5 @@
     (percept_pname speed)
     (percept_pval 70)
 )
+
+; this state repeats for 3 frames.

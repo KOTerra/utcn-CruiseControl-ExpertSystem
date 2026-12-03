@@ -1,5 +1,3 @@
-; same state for multiple frames (11-12)
-
 (ag_percept
     (percept_pobj ev)
     (percept_pname isa)
@@ -21,7 +19,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 65)
+    (percept_pval 75)
 )
 
 (ag_percept
@@ -51,7 +49,7 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 180)
+    (percept_pval 190)
 )
 
 (ag_percept
@@ -81,5 +79,5 @@
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_percent)
-    (percept_pval 8)
+    (percept_pval 4)
 )
