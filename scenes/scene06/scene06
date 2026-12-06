@@ -1,0 +1,48 @@
+Scene 06: Dense Fog, Sharp Curves, Railway Level Crossing, and Roadworks Descending Speed Limits
+
+frame 01: true
+    clear weather (visibility 500 m) on national road; ego cruises at 90 km/h [repeats for 3 frames]
+frame 02: true
+    light fog forms (visibility 180 m, > 100 m threshold); ego maintains 90 km/h [visibility decreases for 1 frame]
+frame 03: false
+    dense fog detected (visibility 90 m <= 100 m); ego at 90 km/h -> dense_fog_low_visibility disables cruise
+frame 04: false
+    very dense fog (visibility 45 m); ego slows to 60 km/h -> dense_fog_low_visibility disables cruise [repeats for 2 frames]
+frame 05: true
+    fog lifts (visibility 160 m > 100 m threshold); ego resumes 75 km/h cruise
+frame 06: true
+    clear weather (visibility 450 m); sharp curve detected far ahead at 180 m (> 120 m threshold); ego cruises at 85 km/h [distance decreases for 1 frame]
+frame 07: false
+    sharp curve ahead at 110 m (<= 120 m, speed 85 km/h > 50) -> sharp_curve_ahead disables cruise
+frame 08: false
+    sharp curve ahead at 45 m; ego decelerating at 65 km/h (> 50) -> sharp_curve_ahead disables cruise
+frame 09: true
+    ego enters sharp curve (rel_pos current, 0 m) at safe 45 km/h (<= 50) -> cruise maintained [repeats for 2 frames]
+frame 10: true
+    sharp curve passed (rel_pos back, 30 m); ego cruises at 80 km/h on straight national road
+frame 11: true
+    railway level crossing far ahead at 160 m (barrier open, signal off, > 80 m); ego cruises at 80 km/h
+frame 12: false
+    railway level crossing at 75 m (<= 80 m, barrier open, signal off, speed 65 km/h > 40) -> railway_crossing_approach_speed disables cruise
+frame 13: false
+    railway level crossing at 50 m; warning activates (signal red, barrier open); ego at 35 km/h -> railway_crossing_red_signal disables cruise
+frame 14: false
+    railway level crossing at 15 m; barrier closed and signal red; ego slows to 5 km/h -> cruise disabled [repeats for 2 frames]
+frame 15: true
+    train passes; barrier opens (open) and signal turns off; ego crosses railway at safe 30 km/h (<= 40) -> cruise maintained
+frame 16: true
+    railway crossing passed (back 40 m); roadworks_ahead sign at 180 m and 70 km/h sign far ahead at 130 m (> 100 m); ego cruises at 90 km/h [distance decreases for 1 frame]
+frame 17: false
+    descending speed limit sign (70 km/h) at 85 m (<= 100 m, ego 90 km/h > 70) -> descending_speed_limit_sign disables cruise
+frame 18: true
+    ego slows to 70 km/h matching 70 km/h limit sign (20 m) alongside roadworks (front_right 30 m) -> cruise maintained
+frame 19: false
+    second descending speed limit sign (50 km/h) in roadworks zone at 75 m (<= 100 m, ego 70 km/h > 50) -> descending_speed_limit_sign disables cruise [distance decreases for 1 frame]
+frame 20: false
+    50 km/h speed limit sign at 30 m; ego still decelerating at 58 km/h (> 50) -> descending_speed_limit_sign disables cruise
+frame 21: true
+    ego reaches 50 km/h matching 50 km/h sign passing roadworks (front_right 15 m) -> cruise maintained [repeats for 2 frames]
+frame 22: true
+    roadworks passed (back 25 m); 90 km/h sign at 40 m (ego 75 km/h <= 90) -> cruise maintained
+frame 23: true
+    clear open national road; ego cruises steadily at 90 km/h [repeats for 3 frames]

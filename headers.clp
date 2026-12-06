@@ -12,12 +12,12 @@
 (defglobal ?*ag-tic-in-debug* = FALSE)
 ; (defglobal ?*ag-tic-in-debug* = TRUE)
 
-(defglobal ?*totalNrRules* = 1172) ; scene01
+; (defglobal ?*totalNrRules* = 1172) ; scene01
 ; (defglobal ?*totalNrRules* = 1244) ; scene02
 ; (defglobal ?*totalNrRules* = 1200) ; scene03
-; (defglobal ?*totalNrRules* = 376) ; scene04
-; (defglobal ?*totalNrRules* = 376) ; scene05
-; (defglobal ?*totalNrRules* = 376) ; scene06
+(defglobal ?*totalNrRules* = 1207) ; scene04
+; (defglobal ?*totalNrRules* = 1123) ; scene05
+; (defglobal ?*totalNrRules* = 1314) ; scene06
 
 ;
 ;----------Module: PERCEPT-MANAGER-----------
@@ -33,10 +33,10 @@
 (defglobal ?*percepts-in-debug* = FALSE)
 ; (defglobal ?*percepts-in-debug* = TRUE)
 
-(defglobal ?*framesDir* = "./scenes/scene01/frames/")
+; (defglobal ?*framesDir* = "./scenes/scene01/frames/")
 ; (defglobal ?*framesDir* = "./scenes/scene02/frames/")
 ; (defglobal ?*framesDir* = "./scenes/scene03/frames/")
-; (defglobal ?*framesDir* = "./scenes/scene04/frames/")
+(defglobal ?*framesDir* = "./scenes/scene04/frames/")
 ; (defglobal ?*framesDir* = "./scenes/scene05/frames/")
 ; (defglobal ?*framesDir* = "./scenes/scene06/frames/")
 

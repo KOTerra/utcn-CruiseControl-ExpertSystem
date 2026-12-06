@@ -1,0 +1,48 @@
+Scene 05: Urban Traffic, Traffic Lights, Crosswalks, Intersections, and School Zone
+
+frame 01: true
+    ego cruises at 50 km/h on a clear urban road (GPS limit 50 km/h) [repeats for 3 frames]
+frame 02: true
+    traffic light ahead at 120 m (state red, > 80 m threshold); ego maintains 50 km/h [distance decreases for 1 frame]
+frame 03: false
+    traffic light at 75 m turns yellow (<= 80 m) -> traffic_light_stop disables cruise
+frame 04: false
+    traffic light at 40 m turns red; ego slows to 35 km/h -> traffic_light_stop disables cruise [distance decreases for 1 frame]
+frame 05: false
+    traffic light at 10 m still red; ego slows to 10 km/h -> traffic_light_stop disables cruise
+frame 06: true
+    traffic light turns green at 10 m at controlled intersection; ego resumes steady 35 km/h
+frame 07: true
+    clear crosswalk ahead at 35 m with pedestrian walking away (state walking_away, 40 m); ego cruises at 50 km/h
+frame 08: false
+    crosswalk ahead at 50 m with pedestrian waiting to cross (state waiting, 52 m) -> pedestrian_at_crosswalk disables cruise
+frame 09: false
+    crosswalk at 20 m with pedestrian crossing (state crossing, 22 m); ego slows to 25 km/h -> pedestrian_at_crosswalk disables cruise [repeats for 2 frames]
+frame 10: true
+    pedestrian finished crossing (state walking_away, 25 m front_right); crosswalk at 15 m clear; ego cruises at 45 km/h
+frame 11: true
+    STOP sign detected far ahead at 85 m (> 50 m threshold); ego cruises at 50 km/h
+frame 12: false
+    STOP sign at 45 m ahead (<= 50 m); ego at 50 km/h -> stop_or_yield_sign_approach disables cruise [distance decreases for 1 frame]
+frame 13: false
+    STOP sign at 10 m ahead; ego slows to 15 km/h -> stop_or_yield_sign_approach disables cruise
+frame 14: true
+    STOP sign passed (rel_pos back, 10 m); ego cruises at 45 km/h on clear urban road
+frame 15: true
+    uncontrolled intersection detected far ahead at 95 m (> 60 m threshold); ego cruises at 50 km/h
+frame 16: false
+    uncontrolled intersection at 55 m ahead (<= 60 m, speed 50 km/h > 30) -> uncontrolled_intersection_approach disables cruise
+frame 17: false
+    uncontrolled intersection at 25 m ahead with yield sign at 20 m; ego slows to 35 km/h -> cruise disabled
+frame 18: true
+    uncontrolled intersection at 10 m ahead with yield sign passed (back); ego at safe 25 km/h (<= 30) -> cruise maintained
+frame 19: false
+    school_zone_start sign at 20 m activates fluent reduced-speed-zone (30 km/h); ego at 45 km/h (> 30) -> reduced_speed_zone_exceeded disables cruise
+frame 20: false
+    sign passed (no longer in percepts, remembered via fluent reduced-speed-zone = 30); ego decelerating at 38 km/h (> 30) -> reduced_speed_zone_exceeded disables cruise [speed decreases for 1 frame]
+frame 21: true
+    inside school zone (fluent reduced-speed-zone = 30 active); ego cruises steadily at 30 km/h (<= 30) -> cruise maintained [repeats for 2 frames]
+frame 22: true
+    school_zone_end sign passed (rel_pos back, 5 m) retracts fluent reduced-speed-zone; ego cruises at 45 km/h -> cruise maintained
+frame 23: true
+    clear urban road; ego cruises steadily at 50 km/h [repeats for 4 frames]

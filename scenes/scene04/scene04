@@ -1,0 +1,48 @@
+Scene 04: Lead Traffic, Braking, Cut-In, and Emergency Vehicles
+
+frame 01: true
+    ego cruises at 110 km/h on a clear highway (GPS limit 130 km/h) [repeats for 3 frames]
+frame 02: true
+    slower truck detected far ahead (130 m, 90 km/h, > 80 m threshold) and overtaking car on front_left (35 m, lane_change none); ego maintains 110 km/h [distance decreases for 1 frame]
+frame 03: false
+    slower truck now 75 m ahead (90 km/h vs ego 110 km/h) -> slower_lead_vehicle disables cruise
+frame 04: false
+    ego decelerates to 100 km/h; slower truck now 60 m ahead (90 km/h) -> slower_lead_vehicle disables cruise
+frame 05: true
+    ego matches truck speed at 90 km/h with safe 60 m gap (>= 45 m threshold); constant cruise maintained [repeats for 2 frames]
+frame 06: false
+    lead truck brakes suddenly (brake_lights on) at 58 m (80 km/h vs ego 90 km/h) -> cruise disabled
+frame 07: false
+    lead truck continues braking (brake_lights on) at 50 m while matching ego speed (75 km/h) -> lead_vehicle_braking disables cruise [distance decreases for 1 frame]
+frame 08: false
+    lead truck still braking (brake_lights on) at 40 m (ego slows to 65 km/h, truck 65 km/h) -> lead_vehicle_braking disables cruise
+frame 09: true
+    truck releases brakes (brake_lights off) and moves to front_right exit lane (45 m); ego cruises at 80 km/h
+frame 10: true
+    clear lane ahead; ego cruises at 100 km/h while police car passes on left with emergency_signals off (40 m) [repeats for 2 frames]
+frame 11: true
+    fast van overtakes on front_left at 45 m (110 km/h, lane_change none); ego maintains 100 km/h
+frame 12: false
+    van cuts into ego lane from front_left at 35 m (lane_change into_ego_lane) -> vehicle_cut_in disables cruise
+frame 13: false
+    van completes cut-in directly ahead at 28 m matching ego speed (95 km/h, unsafe gap < 47.5 m) -> unsafe_following_distance disables cruise [distance increases for 1 frame]
+frame 14: false
+    ego eases to 85 km/h; van still too close at 38 m (< 42.5 m safe threshold, van 90 km/h) -> unsafe_following_distance disables cruise
+frame 15: true
+    safe gap restored (55 m >= 45 m) behind faster van (105 km/h vs ego 90 km/h); ego maintains 90 km/h [repeats for 2 frames]
+frame 16: false
+    car on front_right (30 m) cuts into ego lane (lane_change into_ego_lane, 85 km/h) -> vehicle_cut_in disables cruise
+frame 17: false
+    car now directly ahead at 25 m and braking (brake_lights on, 75 km/h vs ego 85 km/h) -> cruise disabled
+frame 18: true
+    car clears ahead (95 m, 100 km/h, brake_lights off); ambulance with active signals far behind at 180 m (> 150 m); ego cruises at 95 km/h
+frame 19: false
+    ambulance with active signals approaches on rear_left at 120 m (<= 150 m) -> emergency_vehicle_approaching disables cruise [distance decreases for 1 frame]
+frame 20: false
+    ambulance overtakes alongside on left at 25 m (emergency_signals on); ego slows to 75 km/h -> cruise disabled
+frame 21: false
+    ambulance moves ahead on front_left at 70 m (emergency_signals on); ego stays cautious at 80 km/h -> cruise disabled
+frame 22: true
+    ambulance pulls far ahead to 170 m (> 150 m threshold); clear lane ahead; ego resumes 100 km/h cruise
+frame 23: true
+    clear open highway; ego cruises steadily at 110 km/h [repeats for 4 frames]
