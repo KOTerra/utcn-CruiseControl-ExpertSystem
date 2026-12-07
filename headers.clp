@@ -12,9 +12,9 @@
 (defglobal ?*ag-tic-in-debug* = FALSE)
 ; (defglobal ?*ag-tic-in-debug* = TRUE)
 
-; (defglobal ?*totalNrRules* = 1172) ; scene01
-; (defglobal ?*totalNrRules* = 1244) ; scene02
-; (defglobal ?*totalNrRules* = 1200) ; scene03
+; (defglobal ?*totalNrRules* = 1462) ; scene01
+; (defglobal ?*totalNrRules* = 1501) ; scene02
+; (defglobal ?*totalNrRules* = 1369) ; scene03
 (defglobal ?*totalNrRules* = 1207) ; scene04
 ; (defglobal ?*totalNrRules* = 1123) ; scene05
 ; (defglobal ?*totalNrRules* = 1314) ; scene06

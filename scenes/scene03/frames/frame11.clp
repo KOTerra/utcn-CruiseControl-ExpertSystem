@@ -19,7 +19,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 75)
+    (percept_pval 60)
 )
 
 (ag_percept
@@ -49,7 +49,7 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 190)
+    (percept_pval 180)
 )
 
 (ag_percept
@@ -67,17 +67,17 @@
 (ag_percept
     (percept_pobj road1)
     (percept_pname surface)
-    (percept_pval wet)
+    (percept_pval slippery)
 )
 
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_type)
-    (percept_pval downhill)
+    (percept_pval flat)
 )
 
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_percent)
-    (percept_pval 4)
+    (percept_pval 0)
 )

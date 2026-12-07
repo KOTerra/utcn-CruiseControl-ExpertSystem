@@ -42,14 +42,8 @@
 
 (ag_percept
     (percept_pobj weather1)
-    (percept_pname intensity)
-    (percept_pval none)
-)
-
-(ag_percept
-    (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 480)
+    (percept_pval 450)
 )
 
 (ag_percept
@@ -73,13 +67,11 @@
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_type)
-    (percept_pval downhill)
+    (percept_pval uphill)
 )
 
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_percent)
-    (percept_pval 7)
+    (percept_pval 4)
 )
-
-; this state repeats for 2 frames.

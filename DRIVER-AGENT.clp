@@ -10,7 +10,7 @@
 )
 
 ;
-; Scene 01 rules: National road speed limit & highway transition
+; Scene 01 rules: National road speed limit, highway transition, merging, roadworks, and exit
 ;
 (defrule AGENT::national_road_speed_limit_block
     (time (value ?t))
@@ -23,6 +23,19 @@
     (test (> ?req ?lim))
 =>
     (printout t "         [RULE] National road speed limit (" ?lim " km/h) would be exceeded by " ?req " km/h; keeping current cruise speed." crlf)
+)
+
+(defrule AGENT::highway_speed_limit_block
+    (time (value ?t))
+    (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval true))
+    (ag_bel (bel_type moment) (bel_pobj ?gps) (bel_pname isa) (bel_pval gps))
+    (ag_bel (bel_type moment) (bel_pobj ?gps) (bel_pname road_type) (bel_pval highway))
+    (ag_bel (bel_type moment) (bel_pobj ?gps) (bel_pname speed_limit) (bel_pval ?lim))
+    (ag_bel (bel_type moment) (bel_pobj ?ego) (bel_pname isa) (bel_pval ego_vehicle))
+    (ag_bel (bel_type moment) (bel_pobj ?ego) (bel_pname requested_speed) (bel_pval ?req))
+    (test (> ?req ?lim))
+=>
+    (printout t "         [RULE] Highway speed limit (" ?lim " km/h) would be exceeded by " ?req " km/h; keeping current cruise speed." crlf)
 )
 
 (defrule AGENT::highway_speed_limit_increase_allowed
@@ -45,8 +58,61 @@
     (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
 )
 
+(defrule AGENT::highway_merge_caution
+    (time (value ?t))
+    ?f <- (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval true))
+    (ag_bel (bel_type moment) (bel_pobj ?lane) (bel_pname isa) (bel_pval road_elem))
+    (ag_bel (bel_type moment) (bel_pobj ?lane) (bel_pname has_type) (bel_pval acceleration_lane))
+    (ag_bel (bel_type moment) (bel_pobj ?lane) (bel_pname rel_pos) (bel_pval current))
+    (ag_bel (bel_type moment) (bel_pobj ?veh) (bel_pname isa) (bel_pval vehicle))
+    (ag_bel (bel_type moment) (bel_pobj ?veh) (bel_pname rel_pos) (bel_pval rear_left|left|front_left))
+    (ag_bel (bel_type moment) (bel_pobj ?veh) (bel_pname rel_dist) (bel_pval ?dist))
+    (test (<= ?dist 50))
+=>
+    (printout t "         [RULE] Vehicle in target highway lane at " ?dist " m while on acceleration lane; disabling constant cruise speed to merge safely." crlf)
+    (retract ?f)
+    (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
+)
+
+(defrule AGENT::highway_roadworks_approach
+    (time (value ?t))
+    ?f <- (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval true))
+    (ag_bel (bel_type moment) (bel_pobj ?gps) (bel_pname isa) (bel_pval gps))
+    (ag_bel (bel_type moment) (bel_pobj ?gps) (bel_pname road_type) (bel_pval highway))
+    (ag_bel (bel_type moment) (bel_pobj ?rw) (bel_pname has_type) (bel_pval roadworks_ahead|roadworks))
+    (ag_bel (bel_type moment) (bel_pobj ?rw) (bel_pname rel_pos) (bel_pval front|current))
+    (ag_bel (bel_type moment) (bel_pobj ?rw) (bel_pname rel_dist) (bel_pval ?dist))
+    (ag_bel (bel_type moment) (bel_pobj ?ego) (bel_pname isa) (bel_pval ego_vehicle))
+    (ag_bel (bel_type moment) (bel_pobj ?ego) (bel_pname speed) (bel_pval ?spd))
+    (test (<= ?dist 120))
+    (test (> ?spd 100))
+=>
+    (printout t "         [RULE] Highway roadworks ahead at " ?dist " m (speed " ?spd " km/h); reducing speed." crlf)
+    (retract ?f)
+    (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
+)
+
+(defrule AGENT::highway_exit_approach
+    (time (value ?t))
+    ?f <- (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval true))
+    (ag_bel (bel_type moment) (bel_pobj ?gps) (bel_pname isa) (bel_pval gps))
+    (ag_bel (bel_type moment) (bel_pobj ?gps) (bel_pname road_type) (bel_pval highway))
+    (ag_bel (bel_type moment) (bel_pobj ?ex) (bel_pname isa) (bel_pval road_elem))
+    (ag_bel (bel_type moment) (bel_pobj ?ex) (bel_pname has_type) (bel_pval highway_exit))
+    (ag_bel (bel_type moment) (bel_pobj ?ex) (bel_pname rel_pos) (bel_pval front))
+    (ag_bel (bel_type moment) (bel_pobj ?ex) (bel_pname rel_dist) (bel_pval ?dist))
+    (ag_bel (bel_type moment) (bel_pobj ?ego) (bel_pname isa) (bel_pval ego_vehicle))
+    (ag_bel (bel_type moment) (bel_pobj ?ego) (bel_pname speed) (bel_pval ?spd))
+    (test (<= ?dist 100))
+    (test (> ?spd 90))
+=>
+    (printout t "         [RULE] Highway exit ahead at " ?dist " m (speed " ?spd " km/h); reducing speed." crlf)
+    (retract ?f)
+    (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
+)
+
 ;
-; Scene 02 rules: Roundabouts
+; Scene 02 rules: Roundabouts, entry queues, yielding, and exit crosswalks
 ;
 (defrule AGENT::roundabout_approach
     (time (value ?t))
@@ -61,6 +127,26 @@
     (test (> ?spd 30))
 =>
     (printout t "         [RULE] Roundabout ahead at " ?dist " m (speed " ?spd " km/h); reducing speed." crlf)
+    (retract ?f)
+    (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
+)
+
+(defrule AGENT::roundabout_entry_queue
+    (time (value ?t))
+    ?f <- (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval true))
+    (ag_bel (bel_type moment) (bel_pobj ?rb) (bel_pname isa) (bel_pval road_elem))
+    (ag_bel (bel_type moment) (bel_pobj ?rb) (bel_pname has_type) (bel_pval roundabout))
+    (ag_bel (bel_type moment) (bel_pobj ?rb) (bel_pname rel_pos) (bel_pval front))
+    (ag_bel (bel_type moment) (bel_pobj ?rb) (bel_pname rel_dist) (bel_pval ?rb_dist))
+    (ag_bel (bel_type moment) (bel_pobj ?veh) (bel_pname isa) (bel_pval vehicle))
+    (ag_bel (bel_type moment) (bel_pobj ?veh) (bel_pname rel_pos) (bel_pval front))
+    (ag_bel (bel_type moment) (bel_pobj ?veh) (bel_pname rel_dist) (bel_pval ?v_dist))
+    (ag_bel (bel_type moment) (bel_pobj ?veh) (bel_pname speed) (bel_pval ?v_spd))
+    (test (<= ?rb_dist 120))
+    (test (<= ?v_dist 40))
+    (test (<= ?v_spd 20))
+=>
+    (printout t "         [RULE] Slow/queued vehicle (" ?v_spd " km/h) at " ?v_dist " m ahead before roundabout; disabling constant cruise speed." crlf)
     (retract ?f)
     (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
 )
@@ -95,8 +181,30 @@
     (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
 )
 
+(defrule AGENT::roundabout_exit_crosswalk_caution
+    (time (value ?t))
+    ?f <- (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval true))
+    (ag_bel (bel_type moment) (bel_pobj ?rb) (bel_pname isa) (bel_pval road_elem))
+    (ag_bel (bel_type moment) (bel_pobj ?rb) (bel_pname has_type) (bel_pval roundabout))
+    (ag_bel (bel_type moment) (bel_pobj ?rb) (bel_pname rel_pos) (bel_pval back))
+    (ag_bel (bel_type moment) (bel_pobj ?rb) (bel_pname rel_dist) (bel_pval ?rb_dist))
+    (ag_bel (bel_type moment) (bel_pobj ?cw) (bel_pname isa) (bel_pval road_elem))
+    (ag_bel (bel_type moment) (bel_pobj ?cw) (bel_pname has_type) (bel_pval crosswalk))
+    (ag_bel (bel_type moment) (bel_pobj ?cw) (bel_pname rel_pos) (bel_pval front))
+    (ag_bel (bel_type moment) (bel_pobj ?cw) (bel_pname rel_dist) (bel_pval ?cw_dist))
+    (ag_bel (bel_type moment) (bel_pobj ?ego) (bel_pname isa) (bel_pval ego_vehicle))
+    (ag_bel (bel_type moment) (bel_pobj ?ego) (bel_pname speed) (bel_pval ?spd))
+    (test (<= ?rb_dist 25))
+    (test (<= ?cw_dist 35))
+    (test (> ?spd 40))
+=>
+    (printout t "         [RULE] Exiting roundabout toward crosswalk at " ?cw_dist " m (speed " ?spd " km/h); reducing speed." crlf)
+    (retract ?f)
+    (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
+)
+
 ;
-; Scene 03 rules: Rain, slippery roads, and inclined roads
+; Scene 03 rules: Rain, low visibility, standing water, slippery roads, and inclined roads
 ;
 (defrule AGENT::heavy_rain
     (time (value ?t))
@@ -110,6 +218,36 @@
     (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
 )
 
+(defrule AGENT::rain_low_visibility
+    (time (value ?t))
+    ?f <- (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval true))
+    (ag_bel (bel_type moment) (bel_pobj ?w) (bel_pname isa) (bel_pval weather))
+    (ag_bel (bel_type moment) (bel_pobj ?w) (bel_pname has_type) (bel_pval rain))
+    (ag_bel (bel_type moment) (bel_pobj ?w) (bel_pname visibility) (bel_pval ?vis))
+    (test (<= ?vis 120))
+=>
+    (printout t "         [RULE] Low visibility in rain (" ?vis " m); disabling constant cruise speed." crlf)
+    (retract ?f)
+    (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
+)
+
+(defrule AGENT::moderate_rain_high_speed
+    (time (value ?t))
+    ?f <- (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval true))
+    (ag_bel (bel_type moment) (bel_pobj ?w) (bel_pname isa) (bel_pval weather))
+    (ag_bel (bel_type moment) (bel_pobj ?w) (bel_pname has_type) (bel_pval rain))
+    (ag_bel (bel_type moment) (bel_pobj ?w) (bel_pname intensity) (bel_pval moderate))
+    (ag_bel (bel_type moment) (bel_pobj ?r) (bel_pname isa) (bel_pval road))
+    (ag_bel (bel_type moment) (bel_pobj ?r) (bel_pname surface) (bel_pval wet))
+    (ag_bel (bel_type moment) (bel_pobj ?ego) (bel_pname isa) (bel_pval ego_vehicle))
+    (ag_bel (bel_type moment) (bel_pobj ?ego) (bel_pname speed) (bel_pval ?spd))
+    (test (> ?spd 80))
+=>
+    (printout t "         [RULE] Moderate rain on wet road at " ?spd " km/h (> 80 km/h); reducing speed." crlf)
+    (retract ?f)
+    (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
+)
+
 (defrule AGENT::slippery_road
     (time (value ?t))
     ?f <- (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval true))
@@ -117,6 +255,20 @@
     (ag_bel (bel_type moment) (bel_pobj ?r) (bel_pname surface) (bel_pval slippery))
 =>
     (printout t "         [RULE] Slippery road surface detected; disabling constant cruise speed." crlf)
+    (retract ?f)
+    (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
+)
+
+(defrule AGENT::standing_water_ahead
+    (time (value ?t))
+    ?f <- (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval true))
+    (ag_bel (bel_type moment) (bel_pobj ?sw) (bel_pname isa) (bel_pval road_elem))
+    (ag_bel (bel_type moment) (bel_pobj ?sw) (bel_pname has_type) (bel_pval standing_water))
+    (ag_bel (bel_type moment) (bel_pobj ?sw) (bel_pname rel_pos) (bel_pval front|current))
+    (ag_bel (bel_type moment) (bel_pobj ?sw) (bel_pname rel_dist) (bel_pval ?dist))
+    (test (<= ?dist 70))
+=>
+    (printout t "         [RULE] Standing water on road at " ?dist " m; disabling constant cruise speed." crlf)
     (retract ?f)
     (assert (ag_bel (bel_type moment) (bel_pname maintain-cruise-speed) (bel_pval false)))
 )

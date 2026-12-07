@@ -47,33 +47,31 @@
 )
 
 (ag_percept
-    (percept_pobj elem2)
+    (percept_pobj sign3)
     (percept_pname partof)
     (percept_pval ev)
 )
 
 (ag_percept
-    (percept_pobj elem2)
+    (percept_pobj sign3)
     (percept_pname isa)
-    (percept_pval road_elem)
+    (percept_pval traffic_sign)
 )
 
 (ag_percept
-    (percept_pobj elem2)
+    (percept_pobj sign3)
     (percept_pname has_type)
-    (percept_pval roundabout)
+    (percept_pval roundabout_ahead)
 )
 
 (ag_percept
-    (percept_pobj elem2)
+    (percept_pobj sign3)
     (percept_pname rel_pos)
     (percept_pval front)
 )
 
 (ag_percept
-    (percept_pobj elem2)
+    (percept_pobj sign3)
     (percept_pname rel_dist)
-    (percept_pval 85)
+    (percept_pval 140)
 )
-
-; between this frame and the next, only the distance to the second roundabout decreases as ego decelerates for 2 frames.

@@ -25,7 +25,7 @@
 (ag_percept
     (percept_pobj gps1)
     (percept_pname speed_limit)
-    (percept_pval 100)
+    (percept_pval 130)
 )
 
 (ag_percept
@@ -43,7 +43,37 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 100)
+    (percept_pval 130)
+)
+
+(ag_percept
+    (percept_pobj sign4)
+    (percept_pname partof)
+    (percept_pval ev)
+)
+
+(ag_percept
+    (percept_pobj sign4)
+    (percept_pname isa)
+    (percept_pval traffic_sign)
+)
+
+(ag_percept
+    (percept_pobj sign4)
+    (percept_pname has_type)
+    (percept_pval roadworks_ahead)
+)
+
+(ag_percept
+    (percept_pobj sign4)
+    (percept_pname rel_pos)
+    (percept_pval front)
+)
+
+(ag_percept
+    (percept_pobj sign4)
+    (percept_pname rel_dist)
+    (percept_pval 95)
 )
 
 (ag_percept
@@ -79,37 +109,5 @@
 (ag_percept
     (percept_pobj sign5)
     (percept_pname rel_dist)
-    (percept_pval 20)
+    (percept_pval 80)
 )
-
-(ag_percept
-    (percept_pobj elem3)
-    (percept_pname partof)
-    (percept_pval ev)
-)
-
-(ag_percept
-    (percept_pobj elem3)
-    (percept_pname isa)
-    (percept_pval road_elem)
-)
-
-(ag_percept
-    (percept_pobj elem3)
-    (percept_pname has_type)
-    (percept_pval roadworks)
-)
-
-(ag_percept
-    (percept_pobj elem3)
-    (percept_pname rel_pos)
-    (percept_pval front_right)
-)
-
-(ag_percept
-    (percept_pobj elem3)
-    (percept_pname rel_dist)
-    (percept_pval 15)
-)
-
-; this state repeats for 3 frames.

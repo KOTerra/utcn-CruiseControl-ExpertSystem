@@ -49,7 +49,7 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 220)
+    (percept_pval 240)
 )
 
 (ag_percept

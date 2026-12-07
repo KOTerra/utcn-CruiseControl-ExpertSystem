@@ -37,13 +37,7 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname has_type)
-    (percept_pval cloudy)
-)
-
-(ag_percept
-    (percept_pobj weather1)
-    (percept_pname intensity)
-    (percept_pval light)
+    (percept_pval overcast)
 )
 
 (ag_percept

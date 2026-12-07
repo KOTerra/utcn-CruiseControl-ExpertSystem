@@ -52,4 +52,4 @@
     (percept_pval 110)
 )
 
-; this state repeats for 3 frames.
+; this state repeats for 2 frames.

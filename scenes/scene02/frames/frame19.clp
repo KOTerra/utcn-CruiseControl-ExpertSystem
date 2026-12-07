@@ -43,7 +43,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 20)
+    (percept_pval 18)
 )
 
 (ag_percept
@@ -73,7 +73,7 @@
 (ag_percept
     (percept_pobj elem2)
     (percept_pname rel_dist)
-    (percept_pval 8)
+    (percept_pval 22)
 )
 
 (ag_percept
@@ -91,17 +91,47 @@
 (ag_percept
     (percept_pobj veh5)
     (percept_pname has_type)
-    (percept_pval bicycle)
+    (percept_pval cyclist)
 )
 
 (ag_percept
     (percept_pobj veh5)
     (percept_pname rel_pos)
-    (percept_pval front_right)
+    (percept_pval roundabout_left)
 )
 
 (ag_percept
     (percept_pobj veh5)
     (percept_pname rel_dist)
-    (percept_pval 20)
+    (percept_pval 28)
+)
+
+(ag_percept
+    (percept_pobj veh6)
+    (percept_pname partof)
+    (percept_pval ev)
+)
+
+(ag_percept
+    (percept_pobj veh6)
+    (percept_pname isa)
+    (percept_pval vehicle)
+)
+
+(ag_percept
+    (percept_pobj veh6)
+    (percept_pname has_type)
+    (percept_pval bus)
+)
+
+(ag_percept
+    (percept_pobj veh6)
+    (percept_pname rel_pos)
+    (percept_pval roundabout_left)
+)
+
+(ag_percept
+    (percept_pobj veh6)
+    (percept_pname rel_dist)
+    (percept_pval 38)
 )

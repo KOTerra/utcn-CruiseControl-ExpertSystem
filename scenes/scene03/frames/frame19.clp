@@ -19,7 +19,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 85)
+    (percept_pval 65)
 )
 
 (ag_percept
@@ -37,19 +37,13 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname has_type)
-    (percept_pval clear)
-)
-
-(ag_percept
-    (percept_pobj weather1)
-    (percept_pname intensity)
-    (percept_pval none)
+    (percept_pval cloudy)
 )
 
 (ag_percept
     (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 480)
+    (percept_pval 300)
 )
 
 (ag_percept
@@ -67,7 +61,7 @@
 (ag_percept
     (percept_pobj road1)
     (percept_pname surface)
-    (percept_pval dry)
+    (percept_pval wet)
 )
 
 (ag_percept
@@ -79,5 +73,5 @@
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_percent)
-    (percept_pval 3)
+    (percept_pval 5)
 )

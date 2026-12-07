@@ -85,5 +85,5 @@
 (ag_percept
     (percept_pobj sign3)
     (percept_pname rel_dist)
-    (percept_pval 60)
+    (percept_pval 50)
 )

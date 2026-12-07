@@ -5,13 +5,13 @@ frame 01: true
 frame 02: true
     roundabout_ahead sign detected 150 m ahead (still far, speed maintained) [distance decreases for 1 frame]
 frame 03: false
-    first roundabout detected 95 m ahead; ego at 70 km/h -> begins slowing down
+    first roundabout detected 95 m ahead; ego at 70 km/h -> reducing speed
 frame 04: false
-    roundabout 65 m ahead, yield sign 60 m ahead; ego slows to 55 km/h -> reducing speed
+    roundabout 70 m ahead, yield sign 65 m ahead, queued car ahead at 35 m (15 km/h) -> roundabout_entry_queue / roundabout_approach disables cruise
 frame 05: false
-    roundabout 40 m ahead; lead car braking 20 m ahead; ego slows to 40 km/h -> reducing speed
+    roundabout 40 m ahead; lead car braking 20 m ahead (10 km/h, brake_lights on); ego slows to 30 km/h -> reducing speed
 frame 06: false
-    roundabout 25 m ahead; lead car entering roundabout; ego at 35 km/h -> reducing speed
+    roundabout 25 m ahead; lead car entering roundabout (18 m, 22 km/h); ego at 25 km/h -> slower_lead_vehicle disables cruise
 frame 07: false
     roundabout 10 m ahead; car detected inside roundabout at 30 m (roundabout_left) -> yielding [distance decreases for 2 frames]
 frame 08: false
@@ -26,23 +26,29 @@ frame 12: false
     ego navigating mid-roundabout at 30 km/h; waiting car detected at next entry arm (right, 12 m)
 frame 13: false
     ego exiting roundabout (rel_pos current) at 30 km/h; crosswalk detected 25 m ahead past exit
-frame 14: true
-    roundabout 20 m behind; clear crosswalk 5 m ahead; ego back on national road at 55 km/h [distance increases for 1 frame]
+frame 14: false
+    roundabout 15 m behind; crosswalk 18 m ahead; ego accelerates to 45 km/h (> 40 km/h) -> roundabout_exit_crosswalk_caution disables cruise
 frame 15: true
-    roundabout 50 m behind; ego cruising steadily at 70 km/h on national road [repeats for 3 frames]
+    roundabout 25 m behind; clear crosswalk 5 m ahead; ego at safe 38 km/h (<= 40 km/h) -> cruise maintained [distance increases for 1 frame]
 frame 16: true
+    roundabout 55 m behind; ego cruising steadily at 70 km/h on national road [repeats for 3 frames]
+frame 17: true
     approaching second roundabout: roundabout_ahead sign detected 140 m ahead; ego at 70 km/h
-frame 17: false
-    second roundabout detected 85 m ahead; ego at 70 km/h -> reducing speed [distance decreases for 2 frames]
 frame 18: false
-    second roundabout 18 m ahead; cyclist inside roundabout at 25 m (roundabout_left) -> yielding
-frame 19: true
-    second roundabout 8 m ahead; cyclist cleared to front_right; ego at 20 km/h -> clear to enter
+    second roundabout detected 85 m ahead; ego at 70 km/h -> reducing speed [distance decreases for 2 frames]
+frame 19: false
+    second roundabout 22 m ahead; cyclist (28 m) and bus (38 m) inside roundabout (roundabout_left) -> yielding
 frame 20: false
+    second roundabout 10 m ahead; cyclist cleared, bus now at 14 m (roundabout_left) -> yielding
+frame 21: true
+    second roundabout 8 m ahead; bus cleared to front_right; ego at 20 km/h -> clear to enter
+frame 22: false
     ego enters second roundabout (rel_pos current, 0 m) at 25 km/h -> constant cruise disabled
-frame 21: false
+frame 23: false
     ego taking exit of second roundabout at 30 km/h; oncoming truck approaches opposite arm (30 m front_left)
-frame 22: true
-    second roundabout 25 m behind; ego accelerating back on national road at 60 km/h
-frame 23: true
+frame 24: false
+    second roundabout 18 m behind; pedestrian waiting at exit crosswalk (28 m ahead, 30 m front_right) -> pedestrian_at_crosswalk disables cruise
+frame 25: true
+    second roundabout 35 m behind; pedestrian walked away; ego accelerating back on national road at 60 km/h
+frame 26: true
     clear national road; ego cruising steadily at 70 km/h [repeats for 4 frames]

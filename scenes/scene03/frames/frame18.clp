@@ -19,7 +19,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 70)
+    (percept_pval 60)
 )
 
 (ag_percept
@@ -37,19 +37,19 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname has_type)
-    (percept_pval clear)
+    (percept_pval rain)
 )
 
 (ag_percept
     (percept_pobj weather1)
     (percept_pname intensity)
-    (percept_pval none)
+    (percept_pval light)
 )
 
 (ag_percept
     (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 420)
+    (percept_pval 170)
 )
 
 (ag_percept
@@ -67,47 +67,19 @@
 (ag_percept
     (percept_pobj road1)
     (percept_pname surface)
-    (percept_pval dry)
+    (percept_pval wet)
 )
 
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_type)
-    (percept_pval uphill)
+    (percept_pval downhill)
 )
 
 (ag_percept
     (percept_pobj road1)
     (percept_pname slope_percent)
-    (percept_pval 7)
+    (percept_pval 8)
 )
 
-(ag_percept
-    (percept_pobj veh1)
-    (percept_pname partof)
-    (percept_pval ev)
-)
-
-(ag_percept
-    (percept_pobj veh1)
-    (percept_pname isa)
-    (percept_pval vehicle)
-)
-
-(ag_percept
-    (percept_pobj veh1)
-    (percept_pname has_type)
-    (percept_pval truck)
-)
-
-(ag_percept
-    (percept_pobj veh1)
-    (percept_pname rel_pos)
-    (percept_pval front_right)
-)
-
-(ag_percept
-    (percept_pobj veh1)
-    (percept_pname rel_dist)
-    (percept_pval 35)
-)
+; this state repeats for 2 frames.

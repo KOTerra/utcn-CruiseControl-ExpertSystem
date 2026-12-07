@@ -73,7 +73,7 @@
 (ag_percept
     (percept_pobj elem1)
     (percept_pname rel_dist)
-    (percept_pval 100)
+    (percept_pval 120)
 )
 
 ; between this frame and the next, only the distance to the highway entry decreases for 2 frames.

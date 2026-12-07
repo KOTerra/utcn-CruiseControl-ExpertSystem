@@ -43,7 +43,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 70)
+    (percept_pval 38)
 )
 
 (ag_percept
@@ -73,7 +73,37 @@
 (ag_percept
     (percept_pobj elem1)
     (percept_pname rel_dist)
-    (percept_pval 50)
+    (percept_pval 25)
 )
 
-; this state repeats for 3 frames.
+(ag_percept
+    (percept_pobj elem_cw)
+    (percept_pname partof)
+    (percept_pval ev)
+)
+
+(ag_percept
+    (percept_pobj elem_cw)
+    (percept_pname isa)
+    (percept_pval road_elem)
+)
+
+(ag_percept
+    (percept_pobj elem_cw)
+    (percept_pname has_type)
+    (percept_pval crosswalk)
+)
+
+(ag_percept
+    (percept_pobj elem_cw)
+    (percept_pname rel_pos)
+    (percept_pval front)
+)
+
+(ag_percept
+    (percept_pobj elem_cw)
+    (percept_pname rel_dist)
+    (percept_pval 5)
+)
+
+; between this frame and the next, only the distance behind the roundabout increases for 1 frame.

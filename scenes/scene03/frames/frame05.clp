@@ -19,7 +19,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 80)
+    (percept_pval 90)
 )
 
 (ag_percept

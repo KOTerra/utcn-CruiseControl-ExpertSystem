@@ -43,7 +43,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 55)
+    (percept_pval 45)
 )
 
 (ag_percept
@@ -73,7 +73,7 @@
 (ag_percept
     (percept_pobj elem1)
     (percept_pname rel_dist)
-    (percept_pval 20)
+    (percept_pval 15)
 )
 
 (ag_percept
@@ -103,7 +103,5 @@
 (ag_percept
     (percept_pobj elem_cw)
     (percept_pname rel_dist)
-    (percept_pval 5)
+    (percept_pval 18)
 )
-
-; between this frame and the next, only the distance behind the roundabout increases for 1 frame.

@@ -77,6 +77,12 @@
 )
 
 (ag_percept
+    (percept_pobj veh1)
+    (percept_pname speed)
+    (percept_pval 85)
+)
+
+(ag_percept
     (percept_pobj sign0)
     (percept_pname partof)
     (percept_pval ev)

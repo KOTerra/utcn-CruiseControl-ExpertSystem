@@ -19,7 +19,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 70)
+    (percept_pval 55)
 )
 
 (ag_percept
@@ -43,13 +43,13 @@
 (ag_percept
     (percept_pobj weather1)
     (percept_pname intensity)
-    (percept_pval light)
+    (percept_pval heavy)
 )
 
 (ag_percept
     (percept_pobj weather1)
     (percept_pname visibility)
-    (percept_pval 180)
+    (percept_pval 40)
 )
 
 (ag_percept
@@ -81,3 +81,5 @@
     (percept_pname slope_percent)
     (percept_pval 0)
 )
+
+; this state repeats for 2 frames.

@@ -109,7 +109,7 @@
 (ag_percept
     (percept_pobj sign5)
     (percept_pname rel_dist)
-    (percept_pval 120)
+    (percept_pval 140)
 )
 
-; between this frame and the next, only the distance to the roadworks and 100 km/h signs decreases for 2 frames.
+; between this frame and the next, only the distance to the roadworks_ahead and 100 km/h signs decreases for 2 frames.

@@ -77,6 +77,42 @@
 )
 
 (ag_percept
+    (percept_pobj veh3)
+    (percept_pname partof)
+    (percept_pval ev)
+)
+
+(ag_percept
+    (percept_pobj veh3)
+    (percept_pname isa)
+    (percept_pval vehicle)
+)
+
+(ag_percept
+    (percept_pobj veh3)
+    (percept_pname has_type)
+    (percept_pval car)
+)
+
+(ag_percept
+    (percept_pobj veh3)
+    (percept_pname rel_pos)
+    (percept_pval rear_left)
+)
+
+(ag_percept
+    (percept_pobj veh3)
+    (percept_pname rel_dist)
+    (percept_pval 35)
+)
+
+(ag_percept
+    (percept_pobj veh3)
+    (percept_pname speed)
+    (percept_pval 125)
+)
+
+(ag_percept
     (percept_pobj sign2)
     (percept_pname partof)
     (percept_pval ev)
@@ -109,7 +145,5 @@
 (ag_percept
     (percept_pobj sign2)
     (percept_pname rel_dist)
-    (percept_pval 80)
+    (percept_pval 110)
 )
-
-; between this frame and the next, only the distance to the 130 km/h speed limit sign decreases for 1 frame.

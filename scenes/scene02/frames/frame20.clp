@@ -43,7 +43,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 25)
+    (percept_pval 10)
 )
 
 (ag_percept
@@ -67,11 +67,41 @@
 (ag_percept
     (percept_pobj elem2)
     (percept_pname rel_pos)
-    (percept_pval current)
+    (percept_pval front)
 )
 
 (ag_percept
     (percept_pobj elem2)
     (percept_pname rel_dist)
-    (percept_pval 0)
+    (percept_pval 10)
+)
+
+(ag_percept
+    (percept_pobj veh6)
+    (percept_pname partof)
+    (percept_pval ev)
+)
+
+(ag_percept
+    (percept_pobj veh6)
+    (percept_pname isa)
+    (percept_pval vehicle)
+)
+
+(ag_percept
+    (percept_pobj veh6)
+    (percept_pname has_type)
+    (percept_pval bus)
+)
+
+(ag_percept
+    (percept_pobj veh6)
+    (percept_pname rel_pos)
+    (percept_pval roundabout_left)
+)
+
+(ag_percept
+    (percept_pobj veh6)
+    (percept_pname rel_dist)
+    (percept_pval 14)
 )

@@ -47,31 +47,33 @@
 )
 
 (ag_percept
-    (percept_pobj sign3)
+    (percept_pobj elem1)
     (percept_pname partof)
     (percept_pval ev)
 )
 
 (ag_percept
-    (percept_pobj sign3)
+    (percept_pobj elem1)
     (percept_pname isa)
-    (percept_pval traffic_sign)
+    (percept_pval road_elem)
 )
 
 (ag_percept
-    (percept_pobj sign3)
+    (percept_pobj elem1)
     (percept_pname has_type)
-    (percept_pval roundabout_ahead)
+    (percept_pval roundabout)
 )
 
 (ag_percept
-    (percept_pobj sign3)
+    (percept_pobj elem1)
     (percept_pname rel_pos)
-    (percept_pval front)
+    (percept_pval back)
 )
 
 (ag_percept
-    (percept_pobj sign3)
+    (percept_pobj elem1)
     (percept_pname rel_dist)
-    (percept_pval 140)
+    (percept_pval 55)
 )
+
+; this state repeats for 3 frames.

@@ -1,48 +1,54 @@
 Scene 03: Rain, Slippery Roads, and Inclined Roads
 
 frame 01: true
-    clear weather, dry flat road; ego cruises at 90 km/h [repeats for 3 frames]
+    clear weather (visibility 450 m), dry flat road; ego cruises at 90 km/h [repeats for 3 frames]
 frame 02: true
     sky turns overcast (visibility 350 m), dry flat road; ego cruises at 90 km/h
 frame 03: true
     light rain starts (visibility 250 m), road becomes wet, flat; ego maintains 90 km/h [repeats for 2 frames]
 frame 04: true
-    light rain, wet road with gentle uphill 2% grade (below 4% threshold); ego maintains 90 km/h
-frame 05: true
-    moderate rain (visibility 140 m), wet flat road; ego maintains 80 km/h
-frame 06: false
-    heavy rain starts (visibility 60 m), wet flat road -> heavy_rain disables constant cruise [repeats for 2 frames]
+    light rain (visibility 240 m), wet road with gentle uphill 2% grade (below 4% threshold); ego maintains 90 km/h
+frame 05: false
+    moderate rain starts (visibility 140 m), wet flat road, ego at 90 km/h (> 80 km/h) -> moderate_rain_high_speed disables cruise
+frame 06: true
+    moderate rain (visibility 140 m), wet flat road; ego slows to 78 km/h (<= 80 km/h) -> cruise maintained
 frame 07: false
-    heavy rain worsens (visibility 40 m) and road surface becomes slippery -> constant cruise disabled [repeats for 2 frames]
+    moderate rain thickens (visibility 105 m <= 120 m), wet flat road -> rain_low_visibility disables cruise
 frame 08: false
-    rain eases to moderate (visibility 110 m), but road surface remains slippery -> constant cruise disabled
+    heavy rain starts (visibility 60 m), wet flat road -> heavy_rain / rain_low_visibility disables cruise [repeats for 2 frames]
 frame 09: false
-    rain eases to light (visibility 180 m), road still slippery in shaded section -> constant cruise disabled
-frame 10: true
-    road drains to wet (no longer slippery), flat, light rain; ego resumes 80 km/h cruise
+    heavy rain worsens (visibility 40 m) and road surface becomes slippery -> constant cruise disabled [repeats for 2 frames]
+frame 10: false
+    rain eases to moderate (visibility 110 m), slippery road with slippery_road sign ahead (35 m) -> constant cruise disabled
 frame 11: false
-    light rain, wet road enters downhill 4% grade -> wet_inclined_road disables cruise
-frame 12: false
-    light rain, wet road steepens to downhill 6% grade; steep_descent sign 50 m ahead -> cruise disabled [distance decreases for 1 frame]
+    rain eases to light (visibility 180 m), road still slippery in shaded section -> slippery_road disables cruise
+frame 12: true
+    road drains to wet (no longer slippery), flat, light rain (visibility 220 m); ego resumes 80 km/h cruise
 frame 13: false
-    light rain, wet road reaches steep downhill 8% grade; ego at 60 km/h -> cruise disabled [repeats for 2 frames]
+    light rain, wet flat road, standing water detected 55 m ahead (<= 70 m) -> standing_water_ahead disables cruise [distance decreases for 1 frame]
 frame 14: false
-    rain stops (cloudy, visibility 300 m), road still wet on uphill 5% grade -> wet_inclined_road disables cruise
+    ego passes through standing water (rel_pos current, 0 m) at 65 km/h -> standing_water_ahead disables cruise
 frame 15: true
-    weather clears, road dries on uphill 4% grade (safe on dry road < 6%) -> cruise maintained at 80 km/h
+    standing water passed (25 m back), light rain, wet flat road; ego resumes 75 km/h cruise
 frame 16: false
-    clear weather, dry road enters steep uphill 6% grade -> steep_inclined_road disables cruise
+    light rain, wet road enters downhill 4% grade -> wet_inclined_road disables cruise
 frame 17: false
-    clear weather, dry road steepens to uphill 9% grade; slow truck 70 m ahead -> cruise disabled [distance decreases for 1 frame]
+    light rain, wet road steepens to downhill 6% grade; steep_descent sign 50 m ahead -> cruise disabled [distance decreases for 1 frame]
 frame 18: false
-    clear weather, dry road eases to uphill 7% grade; truck moves to climbing lane (35 m front_right) -> cruise disabled
-frame 19: true
+    light rain, wet road reaches steep downhill 8% grade; ego at 60 km/h -> cruise disabled [repeats for 2 frames]
+frame 19: false
+    rain stops (cloudy, visibility 300 m), road still wet on uphill 5% grade -> wet_inclined_road disables cruise
+frame 20: true
+    weather clears, road dries on uphill 4% grade (safe on dry road < 6%) -> cruise maintained at 80 km/h
+frame 21: false
+    clear weather, dry road enters steep uphill 6% grade -> steep_inclined_road disables cruise
+frame 22: false
+    clear weather, dry road steepens to uphill 9% grade; slow truck 70 m ahead (50 km/h) -> cruise disabled [distance decreases for 1 frame]
+frame 23: false
+    clear weather, dry road eases to uphill 7% grade; truck moves to climbing lane (35 m front_right) -> steep_inclined_road disables cruise
+frame 24: true
     cresting hill: clear weather, dry gentle uphill 3% grade -> within safe threshold, cruise maintained at 85 km/h
-frame 20: false
+frame 25: false
     far side of hill: clear weather, dry steep downhill 7% grade -> steep_inclined_road disables cruise [repeats for 2 frames]
-frame 21: true
-    descent flattens to dry downhill 3% grade -> cruise maintained at 90 km/h
-frame 22: true
-    valley floor: clear weather, dry flat road; oncoming car passes (90 m front_left); ego cruises at 90 km/h
-frame 23: true
-    clear weather, dry flat road, open road; ego cruises steadily at 90 km/h [repeats for 4 frames]
+frame 26: true
+    valley floor: clear weather, dry flat road; oncoming car passes (90 m front_left); ego cruises steadily at 90 km/h [repeats for 4 frames]

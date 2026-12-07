@@ -43,7 +43,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 40)
+    (percept_pval 30)
 )
 
 (ag_percept
@@ -104,4 +104,16 @@
     (percept_pobj veh1)
     (percept_pname rel_dist)
     (percept_pval 20)
+)
+
+(ag_percept
+    (percept_pobj veh1)
+    (percept_pname speed)
+    (percept_pval 10)
+)
+
+(ag_percept
+    (percept_pobj veh1)
+    (percept_pname brake_lights)
+    (percept_pval on)
 )

@@ -43,7 +43,7 @@
 (ag_percept
     (percept_pobj ego)
     (percept_pname speed)
-    (percept_pval 60)
+    (percept_pval 25)
 )
 
 (ag_percept
@@ -67,11 +67,11 @@
 (ag_percept
     (percept_pobj elem2)
     (percept_pname rel_pos)
-    (percept_pval back)
+    (percept_pval current)
 )
 
 (ag_percept
     (percept_pobj elem2)
     (percept_pname rel_dist)
-    (percept_pval 25)
+    (percept_pval 0)
 )
