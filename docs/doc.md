@@ -12,11 +12,28 @@ Sistemul emite exclusiv o decizie binară de validare (nu controlează direct pe
 Proiectul conține **6 scenarii**:
 
 1. **Scenariul 1 – Drum național → Autostradă:** croazieră pe DN (90 km/h), blocarea cererilor peste limita GPS (110 la 90 km/h, 90 la 70 km/h), încadrare pe banda de accelerare cu trafic în banda țintă, accelerare permisă pe autostradă (90 → 130 km/h), blocarea cererii de 140 km/h, apropiere de lucrări pe autostradă (130 → 100 km/h) și ieșire înapoi pe DN.
+
+   ![Grafic decizii Scenariul 1](./charts/scene01.png)
+
 2. **Scenariul 2 – Sensuri giratorii:** apropiere de două sensuri giratorii, coadă de vehicule la intrare, acordare de prioritate vehiculelor aflate în sens (`roundabout_left`: mașină, dubă, biciclist, autobuz), parcurgere (`current`) și precauție la trecerile de pietoni de după ieșire (inclusiv pieton în așteptare).
+
+   ![Grafic decizii Scenariul 2](./charts/scene02.png)
+
 3. **Scenariul 3 – Ploaie, carosabil alunecos și rampe/pante:** tranziție meteo (senin → ploaie ușoară/moderată/torențială), vizibilitate scăzută în ploaie (`<= 120 m`), carosabil ud/alunecos, bălți (`standing_water`), rampe/pante ude (`>= 4%`) și uscate abrupte (`>= 6%`).
+
+   ![Grafic decizii Scenariul 3](./charts/scene03.png)
+
 4. **Scenariul 4 – Trafic din față și vehicule prioritare:** apropiere de camion mai lent (`slower_lead_vehicle`), frânare bruscă în față (`brake_lights = on`), tăiere de față din stânga/dreapta (`lane_change = into_ego_lane`), distanță nesigură de urmărire, mașină de poliție fără semnale (test negativ) și ambulanță cu semnale active (`emergency_signals = on`).
+
+   ![Grafic decizii Scenariul 4](./charts/scene04.png)
+
 5. **Scenariul 5 – Trafic urban și zonă de școală (`fluent`):** semafor galben/roșu/verde, trecere de pietoni cu pieton (`waiting`/`crossing` vs. `walking_away`), indicatoare `STOP` și `yield`, intersecție nedirijată, intrare și ieșire dintr-o zonă de școală cu limită de 30 km/h memorată persistent prin **`fluent`**.
+
+   ![Grafic decizii Scenariul 5](./charts/scene05.png)
+
 6. **Scenariul 6 – Ceață densă, curbe, cale ferată și lucrări:** ceață densă (`visibility <= 100 m`), curbă strânsă (`sharp_curve`), trecere la nivel cu calea ferată (viteză de apropiere, semnal roșu, barieră închisă) și zonă de lucrări cu limite descrescătoare în trepte (90 → 70 → 50 km/h).
+
+   ![Grafic decizii Scenariul 6](./charts/scene06.png)
 
 ---
 
