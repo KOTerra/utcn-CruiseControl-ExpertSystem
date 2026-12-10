@@ -1,5 +1,9 @@
 # Documentație Sistem Expert – Validarea Menținerii Vitezei de Croazieră (Cruise Control)
 
+### Stoica Mihai-Nicusor, Tuchila Adi-Bogdan, grupa 30643
+
+repository: https://github.com/KOTerra/utcn-CruiseControl-ExpertSystem
+
 ## 1. Domeniul aplicației și limitele sale
 
 Aplicația implementează un **sistem expert de tip Cruise Control** în CLIPS, având rolul de a valida, cadru cu cadru, dacă un automobil autonom își poate menține în siguranță și în mod legal viteza actuală de croazieră. Deciziile sunt deduse din reguli de circulație și reguli de conduită preventivă. 
@@ -27,7 +31,7 @@ Proiectul conține **6 scenarii**:
 
    ![Grafic decizii Scenariul 4](./charts/scene04.png)
 
-5. **Scenariul 5 – Trafic urban și zonă de școală (`fluent`):** semafor galben/roșu/verde, trecere de pietoni cu pieton (`waiting`/`crossing` vs. `walking_away`), indicatoare `STOP` și `yield`, intersecție nedirijată, intrare și ieșire dintr-o zonă de școală cu limită de 30 km/h memorată persistent prin **`fluent`**.
+5. **Scenariul 5 – Trafic urban și zona scoala:** semafor galben/roșu/verde, trecere de pietoni cu pieton (`waiting`/`crossing` vs. `walking_away`), indicatoare `STOP` și `yield`, intersecție nedirijată, intrare și ieșire dintr-o zonă de școală cu limită de 30 km/h memorată persistent prin fluent.
 
    ![Grafic decizii Scenariul 5](./charts/scene05.png)
 
@@ -225,26 +229,16 @@ Fiecare scenariu a fost rulat de **`k = 5` ori** în FuzzyCLIPS 6.4 (`fz_clips.e
 
 | Scenariu | Cadre | Reguli executate (`?*totalNrRules*`) | CLIPS `(time)` / cadru | Timp total mediu (`k=5`) | Deviație standard (`sd`) | Medie / cadru |
 |---|---:|---:|---:|---:|---:|---:|
-| `scene01` | 26 | 1462 | `0.0 sec.` | `17.58 ms` | `0.63 ms` | `0.68 ms` |
-| `scene02` | 26 | 1501 | `0.0 sec.` | `20.35 ms` | `3.57 ms` | `0.78 ms` |
-| `scene03` | 26 | 1369 | `0.0 sec.` | `18.26 ms` | `0.99 ms` | `0.70 ms` |
-| `scene04` | 23 | 1207 | `0.0 sec.` | `17.20 ms` | `0.22 ms` | `0.75 ms` |
-| `scene05` | 23 | 1123 | `0.0 sec.` | `16.88 ms` | `0.68 ms` | `0.73 ms` |
-| `scene06` | 23 | 1314 | `0.0 sec.` | `17.06 ms` | `0.83 ms` | `0.74 ms` |
+| `scene01` | 25 | 1462 | `0.0 sec.` | `17.58 ms` | `0.63 ms` | `0.025 ms` |
+| `scene02` | 25 | 1501 | `0.0 sec.` | `20.35 ms` | `3.57 ms` | `0.028 ms` |
+| `scene03` | 25 | 1369 | `0.0 sec.` | `18.26 ms` | `0.99 ms` | `0.021 ms` |
+| `scene04` | 23 | 1207 | `0.0 sec.` | `17.20 ms` | `0.22 ms` | `0.022 ms` |
+| `scene05` | 23 | 1123 | `0.0 sec.` | `16.88 ms` | `0.68 ms` | `0.021 ms` |
+| `scene06` | 23 | 1314 | `0.0 sec.` | `17.06 ms` | `0.83 ms` | `0.023 ms` |
 
-### Graficele timpului mediu de decizie al agentului (per frame, scenarii 01–06, 5 samples)
+### Graficul timpului mediu de decizie al agentului (toate scenariile, 01–06, 5 samples)
 
-![Scena 01 – Timp mediu de decizie pe cadru](./charts/scene01-time.png)
-
-![Scena 02 – Timp mediu de decizie pe cadru](./charts/scene02-time.png)
-
-![Scena 03 – Timp mediu de decizie pe cadru](./charts/scene03-time.png)
-
-![Scena 04 – Timp mediu de decizie pe cadru](./charts/scene04-time.png)
-
-![Scena 05 – Timp mediu de decizie pe cadru](./charts/scene05-time.png)
-
-![Scena 06 – Timp mediu de decizie pe cadru](./charts/scene06-time.png)
+![Timp mediu de decizie al agentului pe cadru – grid 3×2, toate scenariile](./charts/scene_combined_time.png)
 
 Timpul mediu de procesare per cadru (`< 1 ms`) este cu două ordine de mărime sub latența senzorilor (`15–50 ms`), ceea ce face sistemul expert adecvat pentru rulare în timp real.
 
@@ -256,8 +250,20 @@ Timpul mediu de procesare per cadru (`< 1 ms`) este cu două ordine de mărime s
 - **Îmbunătățiri:** utilizarea logicii fuzzy (prin **FuzzyCLIPS**) pentru tranziții graduale la distanță, vizibilitate și pantă; decizii multi-nivel (`maintain`, `decelerate_gentle`, `brake_hard`, `accelerate`); extinderea `fluent`-urilor la zone de lucrări și restricții de viteză; conectarea la un simulator (ex. CARLA) sau la un VLM precum *Dolphins* [1].
 
 ---
+## 9. Contributii individuale
+#### Mihai-Nicusor Stoica 
+**Scenariile** 01-03
+**Adaptarea initiala a framework-ului**
+**Masurare performanta**
 
-## 9. Referințe bibliografice
+#### Adi-Bogdan Tuchila
+**Scenariile** 04-06
+**Redactarea documentatiei intiala**
+**Cercetare senzori**
+
+---
+
+## 10. Referințe bibliografice
 
 1. Y. Ma, Y. Cao, J. Sun, M. Pavone, C. Xiao, *Dolphins: Multimodal Language Model for Driving*, ECCV 2024, LNCS vol. 15103. https://doi.org/10.1007/978-3-031-72995-9_23
 2. J. Stallkamp et al., *Man vs. Computer: Benchmarking Machine Learning Algorithms for Traffic Sign Recognition (GTSRB)*, Neural Networks, 2012.
