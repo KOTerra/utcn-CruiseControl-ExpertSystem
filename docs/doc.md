@@ -232,6 +232,20 @@ Fiecare scenariu a fost rulat de **`k = 5` ori** în FuzzyCLIPS 6.4 (`fz_clips.e
 | `scene05` | 23 | 1123 | `0.0 sec.` | `16.88 ms` | `0.68 ms` | `0.73 ms` |
 | `scene06` | 23 | 1314 | `0.0 sec.` | `17.06 ms` | `0.83 ms` | `0.74 ms` |
 
+### Graficele timpului mediu de decizie al agentului (per frame, scenarii 01–06, 5 samples)
+
+![Scena 01 – Timp mediu de decizie pe cadru](./charts/scene01-time.png)
+
+![Scena 02 – Timp mediu de decizie pe cadru](./charts/scene02-time.png)
+
+![Scena 03 – Timp mediu de decizie pe cadru](./charts/scene03-time.png)
+
+![Scena 04 – Timp mediu de decizie pe cadru](./charts/scene04-time.png)
+
+![Scena 05 – Timp mediu de decizie pe cadru](./charts/scene05-time.png)
+
+![Scena 06 – Timp mediu de decizie pe cadru](./charts/scene06-time.png)
+
 Timpul mediu de procesare per cadru (`< 1 ms`) este cu două ordine de mărime sub latența senzorilor (`15–50 ms`), ceea ce face sistemul expert adecvat pentru rulare în timp real.
 
 ---
